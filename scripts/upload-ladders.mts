@@ -2,7 +2,7 @@
 // Everything under a hashed prefix is immutable by construction - a re-cut
 // changes the hash - hence a one-year immutable Cache-Control on every object.
 // Resumes between invocations: a (prefix, codec) pair already sent is not resent.
-// Usage: av inject +CLOUDFLARE_API_TOKEN -- node scripts/upload-ladders.mts   (re-run until DONE)
+// Usage: CLOUDFLARE_API_TOKEN=$(op read "op://Agents/CLOUDFLARE_API_TOKEN/credential") node scripts/upload-ladders.mts   (re-run until DONE)
 import { spawnSync } from "node:child_process";
 import {
   existsSync,
@@ -38,7 +38,7 @@ const SECONDS_PER_FILE_ESTIMATE = 2.2;
 if (!process.env.CLOUDFLARE_API_TOKEN) {
   console.log(
     "FAILED - no CLOUDFLARE_API_TOKEN in the environment.\n" +
-      "Run: av inject +CLOUDFLARE_API_TOKEN -- bash scripts/upload-ladders.sh",
+      "Run: CLOUDFLARE_API_TOKEN=$(op read \"op://Agents/CLOUDFLARE_API_TOKEN/credential\") bash scripts/upload-ladders.sh",
   );
   process.exit(1);
 }
