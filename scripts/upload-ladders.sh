@@ -5,8 +5,8 @@
 # where it left off on the next run. This loop spares it from being called by
 # hand a dozen times. It stops at the first FAILED rather than insisting.
 #
-# Usage: av inject +CLOUDFLARE_API_TOKEN -- bash scripts/upload-ladders.sh
-# The R2 credential lives in Automic Vault, so the token has to be injected here.
+# Usage: CLOUDFLARE_API_TOKEN=$(op read "op://Agents/CLOUDFLARE_API_TOKEN/credential") bash scripts/upload-ladders.sh
+# The R2 credential lives in the 1Password vault Agents, so the token has to be read here.
 # Slow: roughly two seconds per file, and a ladder holds tens of files.
 # Full log: MEDIA-BUILD/upload-ladders.log
 set -u

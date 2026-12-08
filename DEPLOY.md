@@ -28,7 +28,7 @@ Incidents : 2026-08-20 and 2026-08-28, an origin missing from the bucket CORS al
 - Symptom : posters show, no video plays, CORS errors on `master.m3u8` in the console.
 - It looks like a broken media layer, and it is not.
 - Any new origin, domain or dev port, is added to the bucket CORS before it goes live.
-- Inspect : `CLOUDFLARE_ACCOUNT_ID=b1ecc2c0695510edf19ac24e796f0b7f av inject +CLOUDFLARE_API_TOKEN -- npx wrangler r2 bucket cors list waveprom-media`
+- Inspect : `CLOUDFLARE_ACCOUNT_ID=b1ecc2c0695510edf19ac24e796f0b7f CLOUDFLARE_API_TOKEN=$(op read "op://Agents/CLOUDFLARE_API_TOKEN/credential") npx wrangler r2 bucket cors list waveprom-media`
 - Fix : the same command, with `cors set waveprom-media --file <rules.json> -y`.
 - `set` overwrites the whole policy : list first, keep every existing origin.
 - Current allowlist (2026-08-28) : localhost 3000/3001/3002/3100, https://page-demonstration-waveprom.vercel.app, https://*.vercel.app, https://www.waveprom.com, https://waveprom.com.
