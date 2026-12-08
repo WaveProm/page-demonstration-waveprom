@@ -31,7 +31,7 @@ const CACHE_CONTROL = "public, max-age=31536000, immutable";
 const SAFE_TIME_BUDGET_MS = 540_000;
 const SECONDS_PER_FILE_ESTIMATE = 2.2;
 
-// The R2 credential moved into Automic Vault, so wrangler finds nothing on disk.
+// The R2 credential lives in the 1Password vault Agents, so wrangler finds nothing on disk.
 // Left without a token it opens an OAuth login and writes a plaintext config again,
 // which is exactly what the move removed. Refuse to run rather than let that happen.
 // This pipeline has not been exercised since: retest it on the next imported video.
